@@ -46,7 +46,7 @@ boost converter. The ATtiny's own Vcc is a fixed 3.3 V, so the EnvSensor
 | PIR | **AM312** (cheap, ~15 µA) or **Panasonic EKMC1601111** (~1 µA, dearer) | Wakes the MCU on entry. The EKMC saves about 120 mAh a year |
 | T/H | **SHT40** | Same driver as the EnvSensor `sht40` build |
 | Light | **VEML7700** | I²C on the same bus, gives lux directly, ~0.5 µA when shut down. A light-dependent resistor on an ADC pin is the cheap fallback, but it can only give a rough level |
-| Power | **2×AA + TPS610995** (3.3 V boost, ~1 µA quiescent, works down to 0.7 V in) | Keeps the radar inside its supply range for the whole cell life. 2×AAA as on the T150 would fit a smaller case, at about half the life |
+| Power | **2×AA + TPS610995** (3.3 V boost, ~1 µA quiescent, works down to 0.7 V in) | Keeps the radar inside its supply range for the whole cell life. 2×AAA as on the T150 would fit a smaller case, at about half the life. A rechargeable **single 18650** is the alternative: see [Power option: 18650](#power-option-18650) |
 | Radar switch | **TPS22916** load switch (or a P-MOSFET) | Removes the radar's power completely when the room is empty |
 | Radio | **STX882** | Same as the EnvSensor nodes |
 
@@ -54,8 +54,8 @@ boost converter. The ATtiny's own Vcc is a fixed 3.3 V, so the EnvSensor
 
 | Pin | Use |
 |---|---|
-| PA0 (ADC0) | Battery voltage, through a 220 k / 100 k divider (a third of the cell voltage, for the 1.1 V reference) |
-| PA1 | Divider low side: driven low only while measuring, so it draws no current the rest of the time |
+| PA0 (ADC0) | Battery voltage, through a 220 k / 100 k divider (a third of the cell voltage, for the 1.1 V reference). The 18650 option uses a different divider: see [below](#battery-voltage-measurement) |
+| PA1 | Divider low side: driven low only while measuring, so it draws no current the rest of the time. Spare in the 18650 option |
 | PA2 (PCINT2) | PIR OUT: wakes the MCU |
 | PA3 (PCINT3) | Radar OUT |
 | PA4 (USCK) | I²C SCL, also ISP SCK |
@@ -151,6 +151,84 @@ What changes it most:
 | Busy room (radar on 12 h/day) | Adds ~265 mAh at 3.3 V |
 | 2×AAA instead of AA | About half the life |
 
+## Power option: 18650
+
+A single rechargeable 3.7 V Li-ion 18650 in place of 2×AA. Battery life comes
+out about the same. The gains are that it is rechargeable over USB, the power
+circuit is simpler (an LDO instead of a boost converter), and the sensor can run
+from USB when one is plugged in.
+
+The reference cell is the **Samsung INR18650-25R** (2500 mAh). Any 3.7 V Li-ion
+18650 fits. A low-drain, high-capacity cell (Samsung 35E, LG MJ1, ~3500 mAh)
+lasts longer. The 25R's 20 A rating is not needed.
+
+### Circuit
+
+```
+ USB-C ──► TP4056 + DW01 module ──► 18650 (3.0–4.2 V) ──► MCP1700-3302 LDO ──► 3.3 V rail
+           (charger + protection)        │                 (~1.6 µA quiescent)
+                                         └──► battery divider ──► PA0
+```
+
+| Part | Choice | Why |
+|---|---|---|
+| Cell | 3.7 V Li-ion 18650, in a proper holder | Most cells are unprotected, so protection comes from the module below |
+| Charger + protection | **TP4056 module with DW01 + FS8205A** (the "with protection" version, USB-C) | Charges to 4.2 V. The DW01 cuts off at ~2.5 V and on over-current or a short. Draws ~3 µA from the cell. Set the charge current to suit the cell (1 A default is fine for the 25R) |
+| Regulator | **MCP1700-3302** LDO | ~1.6 µA quiescent, and the current drawn from the cell equals the current delivered, with no conversion factor. Below ~3.4 V in, the output follows the cell down, which is fine: the radar works down to 3.0 V and most of the cell's charge is above 3.5 V. The TPS63900 buck-boost (~75 nA) holds a steady 3.3 V to the end, but is harder to fit |
+
+The sensor runs from the TP4056 output while charging. Its load is well under
+the TP4056's end-of-charge current, so charging still finishes normally.
+
+Do **not** fit a LiFePO4 18650 on this circuit: a TP4056 charges to 4.2 V and
+damages it. (A LiFePO4 cell would run the board with no regulator, since
+3.0–3.6 V matches the radar, but needs its own 3.6 V charger.)
+
+### Battery voltage measurement
+
+The 220 k / 100 k divider puts 1.31 V on PA0 at 4.2 V, above the 1.1 V reference.
+And with PA1 switched off, both ADC pins would sit at cell voltage, above the
+3.3 V rail, leaking a little current through the input clamp diodes.
+
+So the 18650 option uses an **always-on 3.3 M / 1 M divider** to ground with a
+100 nF capacitor on PA0. That gives 0.98 V at 4.2 V, costs ~1 µA (~9 mAh a year)
+and frees PA1. The ADC's source impedance limit is met by the capacitor, as long
+as readings are taken slowly (discard the first conversion).
+
+Firmware thresholds:
+
+| Cell voltage | Action |
+|---|---|
+| < 3.4 V | Report low battery |
+| < 3.2 V | Stop using the radar, send a final status, then sleep with only the watchdog running until the cell is charged. The DW01 cutoff at ~2.5 V is the backstop, not the plan |
+
+### Budget
+
+| Item | Per year |
+|---|---|
+| Sensor load at 3.3 V (as [above](#power-budget-2aa-via-boost)) | ~565 mAh |
+| LDO quiescent (~1.6 µA) | ~14 mAh |
+| DW01 protection (~3 µA) | ~26 mAh |
+| Battery divider (~1 µA) | ~9 mAh |
+| **Drawn from the cell** (an LDO passes current straight through) | **~615 mAh** |
+| Self-discharge, ~1–2 % a month | ~300–600 mAh (2500 mAh cell) |
+
+About 2250 mAh of a 25R is usable down to 3.2 V, so it lasts **about 2–2.5 years**,
+roughly the same as 2×AA. A 3500 mAh cell gives **about 2.5–3 years**. Its
+self-discharge rises with its size, so the gain is smaller than the capacity
+suggests. Self-discharge is the least certain figure here, so log the cell
+voltage on the battery prototype to measure it.
+
+### Compared with 2×AA
+
+| | 2×AA + boost | 18650 + LDO |
+|---|---|---|
+| Life | ~2–2.5 years | ~2–2.5 years (25R), ~2.5–3 years (3500 mAh) |
+| When flat | New cells | Recharge over USB-C |
+| Power parts | TPS610995 boost (small QFN) | TP4056 module + MCP1700 (easy to hand-solder) |
+| Size | 2×AA holder ~58 × 31 mm | 1×18650 holder ~77 × 21 mm: a longer, narrower case |
+| Safety | Benign | A shorted Li-ion cell can deliver tens of amps: protection module, proper holder, no loose wiring near the cell |
+| On USB power | Not possible | Pure radar mode becomes practical. Optionally sense USB 5 V on PB2 through a divider and switch modes automatically |
+
 ## Risks to check on the bench first
 
 1. **LD2410S start-up time and current** after power-on, and whether it keeps
@@ -178,5 +256,8 @@ What changes it most:
 3. **Firmware:** the Clear/Occupied state machine, a pure-radar build option,
    and reuse of the EnvSensor I²C, SHT40 and radio code.
 4. **Battery prototype:** add the TPS610995 boost converter and run on 2×AA for a
-   month, logging battery voltage in Home Assistant.
+   month, logging battery voltage in Home Assistant. Or, for the
+   [18650 option](#power-option-18650), fit the TP4056 module and MCP1700 LDO
+   and run on a 25R. Logging the voltage then also measures the cell's
+   self-discharge.
 5. **PCB and case** in EasyEDA, as for the EnvSensor node.

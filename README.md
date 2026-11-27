@@ -33,7 +33,7 @@ too (once the receiver understands two new reading types).
 | Presence (still people) | HLK-LD2410S 24 GHz radar, switched on only while the room is occupied |
 | Temperature / humidity | SHT40, as on the EnvSensor nodes |
 | Light | VEML7700 ambient light sensor, in lux |
-| Battery | 2×AA through a 3.3 V boost converter. Aim: 2–3 years |
+| Battery | 2×AA through a 3.3 V boost converter, or a rechargeable 18650 through an LDO with a USB-C charger. Aim: 2–3 years |
 | Radio | STX882 433.92 MHz OOK, the shared protocol. Changes are sent straight away; a status report goes out every 5 minutes |
 
 ## How it saves power
