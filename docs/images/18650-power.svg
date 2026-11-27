@@ -1,0 +1,173 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 570" width="1240" height="570" font-family="Helvetica, Arial, sans-serif" font-size="12">
+  <rect width="1240" height="570" rx="8" fill="#ffffff"/>
+  <text x="20" y="30" fill="#1f2328" font-weight="bold" font-size="16">18650 power option: charging, protection and 3.3 V supply</text>
+
+  <!-- module outline -->
+  <rect x="20" y="50" width="600" height="420" rx="6" fill="none" stroke="#8a8f98" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="30" y="68" fill="#57606a" font-size="11">TP4056 charger module, protected version (TP4056 + DW01A + FS8205A), bought as one board</text>
+
+  <!-- USB-C -->
+  <rect x="36" y="130" width="74" height="100" rx="4" stroke="#1f2328" stroke-width="2" fill="#f6f8fa"/>
+  <text x="73" y="184" fill="#1f2328" font-weight="bold" text-anchor="middle">USB-C</text>
+  <text x="118" y="145" fill="#0969da" font-size="11">VBUS 5 V</text>
+  <path stroke="#1f2328" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" d="M110 150 H260"/>
+  <path stroke="#1f2328" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" d="M110 210 H130 V440"/>
+
+  <!-- C1 input cap -->
+  <path stroke="#1f2328" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" d="M160 150 V290"/>
+  <path stroke="#1f2328" stroke-width="3" fill="none" d="M148 290 H172 M148 298 H172"/>
+  <path stroke="#1f2328" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" d="M160 298 V440"/>
+  <text x="176" y="300" fill="#57606a" font-size="11">10µ</text>
+
+  <!-- VBUS rail up to LEDs, CE tie -->
+  <path stroke="#1f2328" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" d="M220 150 V90 H500"/>
+  <path stroke="#1f2328" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" d="M260 180 H240 V150"/>
+
+  <!-- TP4056 -->
+  <rect x="260" y="120" width="140" height="180" rx="3" stroke="#1f2328" stroke-width="2" fill="#f6f8fa"/>
+  <text x="330" y="140" fill="#1f2328" font-weight="bold" text-anchor="middle">TP4056</text>
+  <text x="266" y="154" fill="#57606a" font-size="11">VCC 4</text>
+  <text x="266" y="184" fill="#57606a" font-size="11">CE 8</text>
+  <text x="266" y="244" fill="#57606a" font-size="11">TEMP 1</text>
+  <text x="266" y="274" fill="#57606a" font-size="11">PROG 2</text>
+  <text x="394" y="174" fill="#57606a" font-size="11" text-anchor="end">7 CHRG</text>
+  <text x="394" y="214" fill="#57606a" font-size="11" text-anchor="end">6 STDBY</text>
+  <text x="394" y="284" fill="#57606a" font-size="11" text-anchor="end">5 BAT</text>
+  <text x="330" y="294" fill="#57606a" font-size="11" text-anchor="middle">GND 3</text>
+  <path stroke="#1f2328" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" d="M330 300 V440"/>
+
+  <!-- TEMP to GND (no thermistor) -->
+  <path stroke="#1f2328" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" d="M260 240 H200 V440"/>
+
+  <!-- PROG resistor -->
+  <path stroke="#1f2328" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" d="M260 270 H230 V330"/>
+  <rect x="224" y="330" width="12" height="34" stroke="#1f2328" stroke-width="2" fill="#ffffff"/>
+  <path stroke="#1f2328" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" d="M230 364 V440"/>
+  <text x="242" y="346" fill="#57606a" font-size="11">R_PROG</text>
+  <text x="242" y="360" fill="#57606a" font-size="11">1.2k = 1 A</text>
+
+  <!-- CHRG LED (red) -->
+  <path stroke="#1f2328" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" d="M400 170 H450 V152"/>
+  <polygon points="440,134 460,134 450,152" fill="#d1242f" stroke="#1f2328" stroke-width="1.5"/>
+  <path stroke="#1f2328" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" d="M440 152 H460"/>
+  <path stroke="#1f2328" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" d="M450 134 V128"/>
+  <rect x="444" y="96" width="12" height="32" stroke="#1f2328" stroke-width="2" fill="#ffffff"/>
+  <path stroke="#1f2328" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" d="M450 96 V90"/>
+  <text x="462" y="116" fill="#57606a" font-size="11">1k</text>
+  <text x="464" y="148" fill="#57606a" font-size="11">red</text>
+
+  <!-- STDBY LED (green/blue) -->
+  <path stroke="#1f2328" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" d="M400 210 H500 V192"/>
+  <polygon points="490,174 510,174 500,192" fill="#1a7f37" stroke="#1f2328" stroke-width="1.5"/>
+  <path stroke="#1f2328" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" d="M490 192 H510"/>
+  <path stroke="#1f2328" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" d="M500 174 V128"/>
+  <rect x="494" y="96" width="12" height="32" stroke="#1f2328" stroke-width="2" fill="#ffffff"/>
+  <path stroke="#1f2328" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" d="M500 96 V90"/>
+  <text x="512" y="116" fill="#57606a" font-size="11">1k</text>
+  <text x="514" y="188" fill="#57606a" font-size="11">green: full</text>
+
+  <!-- BAT / B+ / OUT+ -->
+  <path stroke="#1f2328" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" d="M400 280 H620"/>
+  <path stroke="#1f2328" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" d="M580 280 V240 H620"/>
+
+  <!-- DW01A -->
+  <path stroke="#1f2328" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" d="M460 280 V288"/>
+  <rect x="454" y="288" width="12" height="26" stroke="#1f2328" stroke-width="2" fill="#ffffff"/>
+  <path stroke="#1f2328" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" d="M460 314 V320"/>
+  <text x="472" y="305" fill="#57606a" font-size="11">100Ω</text>
+  <rect x="440" y="320" width="100" height="40" rx="3" stroke="#1f2328" stroke-width="2" fill="#f6f8fa"/>
+  <text x="490" y="345" fill="#1f2328" font-weight="bold" text-anchor="middle">DW01A</text>
+  <path stroke="#1f2328" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" d="M540 340 H590"/>
+  <text x="546" y="334" fill="#57606a" font-size="11">VSS</text>
+  <path stroke="#1f2328" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" d="M470 360 V380 M510 360 V380"/>
+  <text x="474" y="374" fill="#57606a" font-size="11">OD</text>
+  <text x="514" y="374" fill="#57606a" font-size="11">OC</text>
+
+  <!-- FS8205A -->
+  <rect x="450" y="380" width="110" height="40" rx="3" stroke="#1f2328" stroke-width="2" fill="#f6f8fa"/>
+  <text x="505" y="405" fill="#1f2328" font-weight="bold" text-anchor="middle">FS8205A</text>
+  <path stroke="#1f2328" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" d="M560 400 H590 V340"/>
+  <path stroke="#1f2328" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" d="M590 360 H620"/>
+  <path stroke="#1f2328" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" d="M505 420 V440"/>
+
+  <!-- GND bus -->
+  <path stroke="#1f2328" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" d="M130 440 H1200"/>
+  <text x="140" y="458" fill="#0969da" font-size="11">GND (= OUT−, not B−)</text>
+
+  <!-- module terminals -->
+  <circle cx="620" cy="240" r="4" stroke="#1f2328" stroke-width="2" fill="#ffffff"/>
+  <circle cx="620" cy="280" r="4" stroke="#1f2328" stroke-width="2" fill="#ffffff"/>
+  <circle cx="620" cy="360" r="4" stroke="#1f2328" stroke-width="2" fill="#ffffff"/>
+  <circle cx="620" cy="440" r="4" stroke="#1f2328" stroke-width="2" fill="#ffffff"/>
+  <text x="628" y="234" fill="#1f2328" font-weight="bold" font-size="11">OUT+</text>
+  <text x="628" y="274" fill="#1f2328" font-weight="bold" font-size="11">B+</text>
+  <text x="628" y="376" fill="#1f2328" font-weight="bold" font-size="11">B−</text>
+  <text x="628" y="458" fill="#1f2328" font-weight="bold" font-size="11">OUT−</text>
+
+  <!-- 18650 cell -->
+  <path stroke="#1f2328" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" d="M620 280 H680 V316"/>
+  <path stroke="#1f2328" stroke-width="3" fill="none" d="M662 316 H698"/>
+  <path stroke="#1f2328" fill="none" d="M671 326 H689" stroke-width="4"/>
+  <path stroke="#1f2328" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" d="M680 326 V360 H620"/>
+  <text x="702" y="312" fill="#1f2328">+</text>
+  <text x="706" y="330" fill="#1f2328" font-weight="bold">18650 Li-ion</text>
+  <text x="706" y="344" fill="#57606a" font-size="11">3.0–4.2 V</text>
+  <text x="706" y="358" fill="#57606a" font-size="11">e.g. 25R</text>
+
+  <!-- VBAT rail -->
+  <path stroke="#1f2328" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" d="M620 240 H990"/>
+  <text x="680" y="232" fill="#0969da" font-size="11">VBAT 3.0–4.2 V</text>
+
+  <!-- battery divider -->
+  <path stroke="#1f2328" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" d="M800 240 V258"/>
+  <rect x="794" y="258" width="12" height="34" stroke="#1f2328" stroke-width="2" fill="#ffffff"/>
+  <path stroke="#1f2328" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" d="M800 292 V348"/>
+  <rect x="794" y="348" width="12" height="34" stroke="#1f2328" stroke-width="2" fill="#ffffff"/>
+  <path stroke="#1f2328" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" d="M800 382 V440"/>
+  <text x="812" y="280" fill="#57606a" font-size="11">3.3M</text>
+  <text x="812" y="370" fill="#57606a" font-size="11">1M</text>
+  <path stroke="#1f2328" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" d="M800 330 H870"/>
+  <path stroke="#1f2328" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" d="M850 330 V380"/>
+  <path stroke="#1f2328" stroke-width="3" fill="none" d="M838 380 H862 M838 388 H862"/>
+  <path stroke="#1f2328" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" d="M850 388 V440"/>
+  <text x="866" y="392" fill="#57606a" font-size="11">100n</text>
+  <text x="874" y="334" fill="#0969da" font-size="11">→ PA0</text>
+
+  <!-- LDO -->
+  <path stroke="#1f2328" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" d="M960 240 V380"/>
+  <path stroke="#1f2328" stroke-width="3" fill="none" d="M948 380 H972 M948 388 H972"/>
+  <path stroke="#1f2328" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" d="M960 388 V440"/>
+  <text x="970" y="406" fill="#57606a" font-size="11">1µ</text>
+  <rect x="990" y="215" width="100" height="60" rx="3" stroke="#1f2328" stroke-width="2" fill="#f6f8fa"/>
+  <text x="1040" y="252" fill="#1f2328" font-weight="bold" text-anchor="middle" font-size="11">MCP1700-3302</text>
+  <text x="995" y="230" fill="#57606a" font-size="11">VIN</text>
+  <text x="1085" y="230" fill="#57606a" font-size="11" text-anchor="end">VOUT</text>
+  <text x="1040" y="270" fill="#57606a" font-size="11" text-anchor="middle">GND</text>
+  <path stroke="#1f2328" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" d="M1040 275 V440"/>
+  <path stroke="#1f2328" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" d="M1090 240 H1200"/>
+  <path stroke="#1f2328" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" d="M1130 240 V380"/>
+  <path stroke="#1f2328" stroke-width="3" fill="none" d="M1118 380 H1142 M1118 388 H1142"/>
+  <path stroke="#1f2328" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" d="M1130 388 V440"/>
+  <text x="1140" y="406" fill="#57606a" font-size="11">1µ</text>
+  <text x="1200" y="232" fill="#0969da" font-size="11" text-anchor="end">3.3 V rail</text>
+
+  <!-- junction dots -->
+  <g fill="#1f2328">
+    <circle cx="160" cy="150" r="3.5"/><circle cx="220" cy="150" r="3.5"/><circle cx="240" cy="150" r="3.5"/>
+    <circle cx="450" cy="90" r="3.5"/>
+    <circle cx="460" cy="280" r="3.5"/><circle cx="580" cy="280" r="3.5"/>
+    <circle cx="590" cy="360" r="3.5"/>
+    <circle cx="160" cy="440" r="3.5"/><circle cx="200" cy="440" r="3.5"/><circle cx="230" cy="440" r="3.5"/>
+    <circle cx="330" cy="440" r="3.5"/><circle cx="505" cy="440" r="3.5"/>
+    <circle cx="800" cy="240" r="3.5"/><circle cx="800" cy="330" r="3.5"/><circle cx="850" cy="330" r="3.5"/>
+    <circle cx="960" cy="240" r="3.5"/><circle cx="1130" cy="240" r="3.5"/>
+    <circle cx="800" cy="440" r="3.5"/><circle cx="850" cy="440" r="3.5"/><circle cx="960" cy="440" r="3.5"/>
+    <circle cx="1040" cy="440" r="3.5"/><circle cx="1130" cy="440" r="3.5"/>
+  </g>
+
+  <!-- notes -->
+  <text x="20" y="500" fill="#57606a" font-size="11">Charge current = 1200 / R_PROG: 1.2 kΩ ≈ 1 A (most modules), 2 kΩ ≈ 580 mA. TEMP tied to GND disables the thermistor input. CE tied high = always enabled.</text>
+  <text x="20" y="518" fill="#57606a" font-size="11">DW01A + FS8205A switch the cell's negative lead: cut-off at ~2.4 V (over-discharge), ~4.3 V (over-charge) and on over-current or a short. So the circuit ground is OUT−.</text>
+  <text x="20" y="536" fill="#57606a" font-size="11">MCP1700 needs 1 µF ceramic on input and output. The divider gives 0.98 V at 4.2 V for the 1.1 V reference and draws ~1 µA. Pin numbers are for the TP4056 SOP-8.</text>
+  <text x="20" y="554" fill="#57606a" font-size="11">The 3.3 V rail feeds the ATtiny84A, sensors, STX882 and the radar load switch, as in the 2×AA design.</text>
+</svg>

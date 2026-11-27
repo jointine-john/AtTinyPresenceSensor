@@ -170,6 +170,8 @@ lasts longer. The 25R's 20 A rating is not needed.
                                          └──► battery divider ──► PA0
 ```
 
+![18650 charging and supply schematic](images/18650-power.svg)
+
 | Part | Choice | Why |
 |---|---|---|
 | Cell | 3.7 V Li-ion 18650, in a proper holder | Most cells are unprotected, so protection comes from the module below |
