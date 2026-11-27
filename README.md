@@ -14,7 +14,16 @@ too (once the receiver understands two new reading types).
  [ATtiny84 + PIR + LD2410S radar + SHT40 + VEML7700 + STX882] ))) 433.92 MHz ))) [ESP32 receiver] --> MQTT --> Home Assistant
 ```
 
-**Status: design only.** Nothing is built yet. See [Design](docs/design.md).
+**Status: design only.** Nothing is built yet.
+
+## Documentation
+
+| Page | Contents |
+|---|---|
+| [Design](docs/design.md) | Part choices, pin plan, firmware behaviour, protocol additions, power budget, risks, plan |
+| [Stripboard prototype](docs/stripboard.md) | Bench prototype layout, parts, track cuts, links, programming, radar setup |
+
+![Stripboard layout](docs/images/stripboard-layout.svg)
 
 ## What it does
 

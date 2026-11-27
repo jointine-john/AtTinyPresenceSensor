@@ -54,7 +54,7 @@ boost converter. The ATtiny's own Vcc is a fixed 3.3 V, so the EnvSensor
 
 | Pin | Use |
 |---|---|
-| PA0 (ADC0) | Battery voltage, through a divider |
+| PA0 (ADC0) | Battery voltage, through a 220 k / 100 k divider (a third of the cell voltage, for the 1.1 V reference) |
 | PA1 | Divider low side: driven low only while measuring, so it draws no current the rest of the time |
 | PA2 (PCINT2) | PIR OUT: wakes the MCU |
 | PA3 (PCINT3) | Radar OUT |
@@ -62,7 +62,7 @@ boost converter. The ATtiny's own Vcc is a fixed 3.3 V, so the EnvSensor
 | PA5 (MISO) | STX882 data, also ISP MISO |
 | PA6 (DI/SDA) | I²C SDA, also ISP MOSI |
 | PA7 | Radar load switch enable |
-| PB0, PB1 | Spare (e.g. radar UART for on-board setup, or a status LED) |
+| PB0, PB1 | Radar UART (TX, RX), brought out to a header so the radar can be set up from a PC in circuit. Inputs in normal running |
 | PB2 | Spare |
 | PB3 | RESET (ISP) |
 
@@ -169,7 +169,7 @@ What changes it most:
 
 ## Plan
 
-1. **Bench prototype** on stripboard or breadboard: ATtiny84A, AM312, LD2410S on
+1. **Bench prototype** on stripboard (see [Stripboard prototype](stripboard.md)): ATtiny84A, AM312, LD2410S on
    a load switch, SHT40 and VEML7700 breakouts, STX882, powered from a bench supply
    at 3.3 V. Measure each block's current.
 2. **Protocol and receiver:** add Occupancy and Illuminance to
