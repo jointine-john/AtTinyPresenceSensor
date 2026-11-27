@@ -22,6 +22,7 @@ too (once the receiver understands two new reading types).
 |---|---|
 | [Design](docs/design.md) | Part choices, pin plan, firmware behaviour, protocol additions, power budget, risks, plan |
 | [Stripboard prototype](docs/stripboard.md) | Bench prototype layout, parts, track cuts, links, programming, radar setup |
+| [Case](docs/case.md) | 3D-printed wall-mounted case (OpenSCAD), printing and fitting |
 
 ![Stripboard layout](docs/images/stripboard-layout.svg)
 

@@ -38,7 +38,7 @@ and rows A–P from the top, **viewed from the component side**.
 | – | STX882 transmitter + 17.3 cm wire antenna | Flying leads |
 | – | SHT40 breakout | Flying leads. I²C pull-ups are on the breakout |
 | – | VEML7700 breakout | Flying leads |
-| – | Stripboard, 16 × 24 holes or larger | |
+| – | Stripboard, 16 × 24 holes or larger | Cut it 18 × 26 holes for the [printed case](case.md): its supports need a spare hole all round |
 
 Check the breakouts for power LEDs and regulators. They are fine for the first
 tests, but cut or remove them before you measure sleep current.
