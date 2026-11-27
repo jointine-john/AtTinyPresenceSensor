@@ -182,8 +182,7 @@ The sensor runs from the TP4056 output while charging. Its load is well under
 the TP4056's end-of-charge current, so charging still finishes normally.
 
 Do **not** fit a LiFePO4 18650 on this circuit: a TP4056 charges to 4.2 V and
-damages it. (A LiFePO4 cell would run the board with no regulator, since
-3.0–3.6 V matches the radar, but needs its own 3.6 V charger.)
+damages it. LiFePO4 has its own variant: see [LiFePO4 variant](#lifepo4-variant).
 
 ### Battery voltage measurement
 
@@ -231,6 +230,71 @@ voltage on the battery prototype to measure it.
 | Safety | Benign | A shorted Li-ion cell can deliver tens of amps: protection module, proper holder, no loose wiring near the cell |
 | On USB power | Not possible | Pure radar mode becomes practical. Optionally sense USB 5 V on PB2 through a divider and switch modes automatically |
 
+### LiFePO4 variant
+
+The same 18650 size, but LiFePO4 chemistry (labelled **IFR**18650, not INR).
+The cell sits at about 3.6 V just after charging, 3.2–3.3 V for most of its
+charge, and is nearly empty by 3.0 V. That is inside the supply range of every
+part on the board, so the cell can feed the 3.3 V rail directly:
+
+| Part | Supply range |
+|---|---|
+| LD2410S radar | 3.0–3.6 V |
+| ATtiny84A | 1.8–5.5 V |
+| SHT40 | 1.08–3.6 V |
+| VEML7700 | 2.5–3.6 V |
+| STX882 | Wide range, well beyond this |
+
+Changes from the Li-ion circuit:
+
+| Block | Li-ion | LiFePO4 |
+|---|---|---|
+| Charger | TP4056, charges to 4.2 V | **LiFePO4 charger, 3.6 V**: a CN3058 module, or a TP5000 module set to 3.6 V. **Never a TP4056** |
+| Protection | DW01A + FS8205A, trips at ~4.3 V / ~2.4 V | **1S LiFePO4 protection board**, trips at ~3.75–3.9 V / ~2.0–2.5 V. The DW01A's 4.3 V limit never trips on this chemistry |
+| Regulator | MCP1700 LDO, required | **Optional**, see below |
+| Battery measurement | 3.3 M / 1 M divider to PA0 | **No divider.** The ATtiny's supply is the cell voltage, so the EnvSensor method (measure Vcc against the bandgap) works again. PA0 and PA1 become spare |
+
+**Whether to keep the LDO:**
+
+- **Charging out of the sensor:** leave the LDO out and run the board straight
+  from the cell. This is the simplest circuit.
+- **Charging in place over USB:** keep the MCP1700. While charging, the charger
+  holds the cell at 3.6–3.65 V, at or just over the limit for the radar, SHT40
+  and VEML7700. At the sensor's tiny load the LDO's dropout is only a few mV, so
+  it clamps the rail to 3.3 V while charging and otherwise passes the cell
+  voltage straight through. It costs ~14 mAh a year.
+
+With the LDO fitted, Vcc still equals the cell voltage below ~3.3 V, which is
+the whole useful range once charging stops, so the bandgap method still works.
+
+Firmware thresholds:
+
+| Cell voltage | Action |
+|---|---|
+| < 3.05 V | Report low battery |
+| < 3.0 V | Radar off (below its minimum supply). PIR-only occupancy until charged |
+| < 2.8 V | Send a final status, then sleep with only the watchdog running |
+
+The discharge curve is so flat that voltage can't give a useful percentage
+between about 10 % and 90 %. Report only *OK* and *low*.
+
+**Budget:** about 600 mAh a year drawn from the cell (as for Li-ion, less the
+divider), plus self-discharge of a few % a month. LiFePO4 18650s hold only
+1100–1800 mAh, so a 1500 mAh cell lasts **about 1.5 years**.
+
+**Choose it when** safety matters more than life, such as in a bedroom or a
+child's room. LiFePO4 is far harder to drive into thermal runaway than Li-ion,
+and lasts 2000+ cycles (not that it matters at one charge a year).
+Otherwise the Li-ion 25R gives longer life.
+
+| | 2×AA + boost | 18650 Li-ion + LDO | 18650 LiFePO4 |
+|---|---|---|---|
+| Life | ~2–2.5 years | ~2–2.5 years (25R) | ~1.5 years (1500 mAh) |
+| Regulator | Boost | LDO | None, or LDO if charged in place |
+| Charger | None | TP4056 (4.2 V) | CN3058 / TP5000 (3.6 V) |
+| Battery level | Good | Good | Low / OK only |
+| Fire risk if abused | Very low | Highest | Low |
+
 ## Risks to check on the bench first
 
 1. **LD2410S start-up time and current** after power-on, and whether it keeps
@@ -247,6 +311,26 @@ voltage on the battery prototype to measure it.
 6. **Case material:** the radar needs plastic in front of it (no metal, no
    metallic paint), and the PIR needs its Fresnel lens exposed.
 
+## Battery risks
+
+The sensor lives unattended in a room for years, so battery faults matter more
+than bench faults. Most of these apply to the 18650 options.
+
+| Risk | What happens | Mitigation |
+|---|---|---|
+| **Wrong charger for the chemistry** | A TP4056 (4.2 V) on a LiFePO4 cell overcharges it. A LiFePO4 charger (3.6 V) on Li-ion only part-charges it, which is safe | Fit one chemistry per sensor and label the case (*Li-ion 3.7 V* or *LiFePO4 3.2 V*). Check the cell label: **INR** is Li-ion, **IFR** is LiFePO4 |
+| **Short circuit** | An unprotected 18650 can deliver tens of amps into a short: hot wires, melted holder, possibly fire | Protection board always fitted. A proper holder with no exposed metal near the cell. Insulated wires, strain-relieved. Nothing metal loose in the case |
+| **Cell fitted backwards** | The protection board does not guard against reverse polarity. The charger module and the 3.3 V parts see −3.7 V and are destroyed | Mark + clearly on the holder. Optionally add a P-MOSFET reverse-polarity switch in the OUT+ lead (a few mΩ, no voltage drop worth counting) |
+| **Torn or damaged wrap** | The whole can is the negative terminal, so a tear near the positive end can short it | Inspect every cell before fitting. Rewrap any with a split or nicked wrap, or discard it |
+| **Over-discharge** | After the firmware stops, the PIR, MCU and LDO still draw ~20 µA. The last ~5 % of charge lasts months, then the protection board cuts off. Left for years after that, a Li-ion cell can fall below ~2 V, and is then unsafe to recharge | Recharge within a few months of the low-battery alert. Don't recharge a Li-ion cell that has been below ~2.0 V: recycle it |
+| **Charging when cold** | Li-ion must not be charged below 0 °C (lithium plating). The TP4056's thermistor input is tied off, so it won't stop | Indoor use only. Don't charge a sensor that has been in a cold garage or outbuilding until it has warmed up |
+| **Heat while charging in the case** | The TP4056 is a linear charger: at 1 A it turns ~1.3 W into heat, inside a small closed case next to the cell | For in-case charging, set R_PROG to ~2.4 kΩ (~500 mA). The cell then takes ~5 hours to charge, which is fine once a year |
+| **Hot location** | Above ~45 °C a Li-ion cell ages faster and self-discharges faster | Don't mount it above a radiator or in a sunny window |
+| **Fake or overrated cells** | Cheap cells often claim 2–3× their real capacity, so life comes out far shorter than the budget | Buy known cells (Samsung, LG, Molicel, Sony/Murata) from a known seller. Measure capacity with a charger that reports mAh before relying on the budget |
+| **Uncertain self-discharge** | It is the biggest unknown in the 18650 budget, and the whole life estimate rests on it | Log cell voltage in Home Assistant during the battery prototype (plan step 4) |
+| **Alkaline AA leakage** (2×AA option) | Flat alkaline cells left in place leak and corrode the holder | Replace at the low-battery alert, or use lithium AA (Energizer L91), which don't leak and work with the boost converter |
+| **Disposal** | Li-ion and LiFePO4 cells in household waste cause bin lorry and recycling-plant fires | Take dead cells to a battery recycling point. Tape the terminals first |
+
 ## Plan
 
 1. **Bench prototype** on stripboard (see [Stripboard prototype](stripboard.md)): ATtiny84A, AM312, LD2410S on
@@ -261,5 +345,6 @@ voltage on the battery prototype to measure it.
    month, logging battery voltage in Home Assistant. Or, for the
    [18650 option](#power-option-18650), fit the TP4056 module and MCP1700 LDO
    and run on a 25R. Logging the voltage then also measures the cell's
-   self-discharge.
+   self-discharge. Run through the [battery risks](#battery-risks) before
+   leaving it unattended.
 5. **PCB and case** in EasyEDA, as for the EnvSensor node.
